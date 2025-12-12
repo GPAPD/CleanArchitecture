@@ -1,0 +1,56 @@
+﻿src/
+ └── Domain/
+      ├── Entities/
+      ├── ValueObjects/
+      ├── Enums/
+      ├── Interfaces/
+      └── Events/
+
+------------------------------------------------
+
+Application layer can refarance to the Domain layer 
+
+src/
+ └── Application/
+      ├── Interfaces/       # Contracts for services, repositories (optional)
+      ├── Features/         # Each module (Product, Order, etc.)
+      │    └── Products/
+      │          ├── Commands/
+      │          └── Queries/
+      ├── DTOs/             # Data Transfer Objects
+      ├── Mappings/         # AutoMapper profiles
+      └── Validators/       # FluentValidation classes
+
+ MediatR → Implements CQRS (dotnet add package MediatR)
+ FluentValidation → Validates commands/requests (dotnet add package FluentValidation)
+
+
+-------------------------------------------------------------
+
+Insfastructure layer 
+
+Infrastructure/
+ ├── Repositories/        # Implements Domain interfaces
+ ├── Services/            # External services (email, files, etc.)
+ └── Identity/  
+
+ -------------------------------------------------------------
+
+ ├── Persistence/         # EF Core DbContext & Migrations
+      ├── Configurations/
+      └── AppDbContext.cs
+
+ -------------------------------------------------------------
+
+ WebAPI/
+ ├── Controllers/
+ ├── Program.cs
+ └── appsettings.json
+
+dotnet add package MediatR
+dotnet add package FluentValidation
+dotnet add package AutoMapper.Extensions.Microsoft.DependencyInjection
+dotnet add package Swashbuckle.AspNetCore
+
+
+---------------------------------------------------------------
